@@ -1,0 +1,41 @@
+{
+  "id": "effishen.tapo",
+  "publisher": "effishen",
+  "packageType": "driver",
+  "version": "0.1.0-dev.1",
+  "apiMin": 1,
+  "apiMax": 1,
+  "platforms": [
+    "linux-x86_64",
+    "linux-aarch64"
+  ],
+  "dependencies": [
+    "Python 3.11 or later, Bubblewrap and libseccomp",
+    "KamiruCho Core 0.1.0-dev.17 or later",
+    "Compatible local Tapo HTTPS service for device settings"
+  ],
+  "capabilities": [
+    "camera.status",
+    "tapo.read",
+    "tapo.control"
+  ],
+  "resources": {
+    "memoryMiB": 96,
+    "cpuPercent": 25
+  },
+  "entryPoint": "worker.py",
+  "configuration": {
+    "allowChanges": {
+      "type": "boolean",
+      "label": "Allow confirmed camera setting changes",
+      "default": false
+    }
+  },
+  "gui": [
+    {
+      "view": "page",
+      "label": "Tapo"
+    }
+  ],
+  "updateSource": "https://github.com/effishen/KamiruCho-Driver-Tapo"
+}
