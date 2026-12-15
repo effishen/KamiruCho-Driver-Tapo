@@ -38,7 +38,7 @@ def review(info, readings, writable):
             result[key] = val
     # Privacy can make a camera unreachable until it is enabled through
     # a separate channel. Expose its state only.
-    editable = [] if not writable or result.get("privacy") == "on" else [
+    editable = [] if not writable or result.get("privacy") != "off" else [
         key for key in result if key != "privacy"
     ]
     return dict(values=result, editable=editable)
@@ -54,8 +54,9 @@ def plan(info, readings, key, previous, value, writable):
 
 def assess(sources):
     """Recommend a preview from fresh negotiated video on this camera."""
-    recent = {s["profile"]: s for s in sources if s["ageMs"] is not None
-              and s["ageMs"] < 2500 and s["codec"] in (264, 265)}
+    recent = {s["profile"]: s for s in sources if s.get("fresh", True) is True
+              and s["ageMs"] is not None and 0 <= s["ageMs"] < 2500
+              and s["codec"] in (264, 265)}
     main = recent.get(1)
     low = recent.get(2)
     if not main:
@@ -64,5 +65,7 @@ def assess(sources):
         advice = "low-direct" if low and low["codec"] == 264 else "convert"
     else:
         advice = "auto"
-    size = round(main["bitrateKbps"] * 86400 / 8000000, 1) if main else None
-    return {"advice": advice, "dailyGB": size}
+    rate = main["bitrateKbps"] if main else 0
+    daily = rate * 86400 / 8000000 if rate > 0 else None
+    return {"advice": advice, "dailyGB": round(daily, 1) if daily else None,
+            "weeklyGB": round(daily * 7, 1) if daily else None}
