@@ -4,9 +4,9 @@ An optional family driver for [KamiruCho](https://github.com/effishen/KamiruCho)
 
 ## Setup
 
-1. Use Core 0.1.0-dev.19 or later for all features. Install the signed driver package from this repository in **Plugins → Add**.
+1. In Core 0.1.0-dev.22 or later, open **Settings → Drivers → Add** to install the signed Tapo driver. If the package is available locally, use **Discover**.
 2. In **Assignments**, select the cameras for Tapo. In **Installed**, select **Tapo** and choose **Enable**.
-3. Choose a camera. **Check streams** briefly subscribes to its profiles. Inspect the actual video codec, detected PCMA audio and approximate bitrate. The daily and weekly estimates use the measured main stream rate. Scene changes, audio and container overhead affect actual storage. The check writes no video.
+3. Select **Manage** next to the camera you want to check. **Check streams** briefly subscribes to its profiles. Inspect the actual video codec, detected PCMA audio and approximate bitrate. The daily and weekly estimates use the measured main stream rate. Scene changes, audio and container overhead affect actual storage. The check writes no video.
 
 ## Local settings
 
@@ -16,7 +16,11 @@ An optional family driver for [KamiruCho](https://github.com/effishen/KamiruCho)
 
 TPAP, an unknown response or a local account restriction can prevent settings access. Use **Manage camera → Check local connection** for standard streaming and position feedback. These functions work independently of the driver. No cloud login is available.
 
-The driver shows only settings reported in a recognised form. Editing requires the camera to report that privacy mode is off. Turn on **Allow confirmed camera setting changes**, choose **Save settings** and read the camera again. Select a new value for the status light, infrared mode or tracking. Choose **Apply to camera** to confirm. Core reads back the value. The device can keep a change after you disable the driver.
+The driver shows only settings reported in a recognised form. Editing requires the camera to report that privacy mode is off. Turn on **Allow confirmed camera setting changes**, choose **Save settings** and read the camera again. Select a new value for the status light, infrared mode or tracking. Choose **Apply to camera** to confirm. KamiruCho saves your choice, applies it on the camera and reads it back. The device can keep a change after you disable the driver.
+
+## Restoring a camera
+
+Under **Manage camera → Applied on the camera**, compare each saved preference with the last reported device value. Reading settings does not replace your preferences. When you add the same camera again, KamiruCho recognises its device identity and attempts to restore eligible settings. A new login, driver assignment or certificate may need your approval first. Complete those checks and choose **Restore now**. **Stop restoring** removes a saved preference and leaves the camera as it is.
 
 Tracking may move the physical camera. If a read reports tracking or privacy mode, Core pauses manual movement while this driver is active. Read settings again after making changes elsewhere. Privacy status is read-only. A network interruption during a change can leave the result uncertain. Confirm the picture and read the camera again.
 
