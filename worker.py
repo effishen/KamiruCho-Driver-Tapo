@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 from family import profile, review, plan, assess
+from firmware import release_model, compare
 
 MANIFEST = json.loads(Path("kamirucho.json").read_text())
 
@@ -21,7 +22,10 @@ class Worker:
             raise ValueError("assignment")
         info = profile(request["model"], request["firmware"])
         if op == "profile":
-            return info
+            return dict(info, releaseModel=release_model(request["model"]))
+        if op == "releases":
+            return compare(request["model"], request["firmware"], request["revision"],
+                           request["region"], request["page"])
         if op == "assess" and info["supported"]:
             return assess(request["sources"])
         writable = self.config["allowChanges"] is True

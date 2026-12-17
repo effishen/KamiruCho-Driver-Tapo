@@ -4,9 +4,25 @@ An optional family driver for [KamiruCho](https://github.com/effishen/KamiruCho)
 
 ## Setup
 
-1. In Core 0.1.0-dev.22 or later, open **Settings → Drivers → Add** to install the signed Tapo driver. If the package is available locally, use **Discover**.
+1. In Core 0.1.0-dev.29 or later, open **Settings → Drivers → Add** to install the signed Tapo driver. If the package is available locally, use **Discover**.
 2. In **Assignments**, select the cameras for Tapo. In **Installed**, select **Tapo** and choose **Enable**.
 3. Select **Manage** next to the camera you want to check. **Check streams** briefly subscribes to its profiles. Inspect the actual video codec, detected PCMA audio and approximate bitrate. The daily and weekly estimates use the measured main stream rate. Scene changes, audio and container overhead affect actual storage. The check writes no video.
+
+## Check camera firmware
+
+In **Settings → Drivers → Tapo**, select **Check firmware** beside an assigned camera or **Check all firmware** to review the supported cameras in sequence. The same check is available under **Manage camera → Tapo driver**. The catalogue covers C210, C225, C260 and TC70. TC70 supports firmware comparisons only.
+
+The camera needs a working local ONVIF account. It can stay blocked from the internet. KamiruCho checks its identity, reads the running build and hardware revision, and looks up TP-Link’s public release notes over HTTPS. This works without a Tapo settings login, a cloud account, certificate approval for the local settings service or permission to edit the camera.
+
+Expand the result to see the date, installed build, published build, regional variant and the manufacturer's page. A match applies to the published list. The camera may omit its region, and [TP-Link rolls releases out in stages](https://www.tp-link.com/sg/support/faq/2688/). An unknown hardware revision stops the website lookup. Unrecognised pages, mismatched regions and incomplete versions cannot establish an update. If the device has changed version, choose **Refresh capabilities** in **Manage camera** to refresh its registration.
+
+KamiruCho saves the last comparison locally. Opening this page does not start another check. Removing the assignment clears the saved result.
+
+### Firmware files
+
+Many pages list releases without offering files. **Download firmware ZIP** appears only for a newer release with a confirmed camera region and an explicit matching ZIP on TP-Link’s official firmware host. Downloads require confirmation and expire after an hour. The browser checks that the transfer matches Core’s SHA-256 digest. That digest cannot verify the manufacturer’s signature.
+
+KamiruCho never flashes the camera or opens its internet access. See [TP-Link’s update instructions](https://www.tp-link.com/sg/support/faq/2621/) for the manufacturer's installation route.
 
 ## Local settings
 
@@ -24,10 +40,12 @@ Under **Manage camera → Applied on the camera**, compare each saved preference
 
 Tracking may move the physical camera. If a read reports tracking or privacy mode, Core pauses manual movement while this driver is active. Read settings again after making changes elsewhere. Privacy status is read-only. A network interruption during a change can leave the result uncertain. Confirm the picture and read the camera again.
 
-Removing the camera assignment or the driver clears certificate trust. A changed certificate requires separate device verification. Use **Forget certificate** only after checking the device. Camera firmware updates, two-way talk, cloud login and vendor presets are outside this driver.
+Removing the camera assignment or the driver clears certificate trust. A changed certificate requires separate device verification. Use **Forget certificate** only after checking the device. Firmware installation, two-way talk, cloud login and vendor presets are outside this driver.
 
 ## Boundaries
 
-Core handles the local connection and credentials. The isolated worker interprets model, firmware, stream counters and approved setting values. It receives no credentials, media, camera address or unrestricted network access. The camera link requires TLS 1.2 or newer and a compatible type 3 SHA-256 challenge. Legacy logins are unavailable.
+Core handles the local connection and credentials. The isolated worker interprets model, firmware, stream counters and approved setting values. It receives no credentials, media, camera address or unrestricted network access. The optional device settings link requires TLS 1.2 or newer and a compatible type 3 SHA-256 challenge. Legacy logins are unavailable.
+
+The `tapo.releases` permission lets an administrator request a comparison. Core constructs a public URL using a supported model and a short numeric hardware revision. It sends no camera address, account information, device identifier, installed firmware string or image to TP-Link. Identical public pages can be reused for one minute. The worker cannot open network sockets or choose the destination.
 
 GNU GPL version 3. See [LICENSE](LICENSE).

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-dev.3 · Development preview
+
+- Update Core to 0.1.0-dev.29 first. This driver adds the `tapo.releases` permission for administrator-requested firmware checks.
+- Compare assigned C210, C225, C260 and TC70 cameras with TP-Link’s published builds. Check one camera or all supported cameras. TC70 support covers firmware checks only.
+- See the last local comparison, region information, publication date and source. The camera needs only a local connection.
+- Offer a confirmed browser download when a newer release explicitly links an eligible TP-Link ZIP for the exact hardware and region. Many listings contain release notes only. Camera firmware installation remains unavailable.
+
 ## 0.1.0-dev.2 · Development preview
 
 - Estimate a week of continuous recording from the measured main stream. Skip stale samples and unknown bitrates.
