@@ -4,7 +4,7 @@ An optional family driver for [KamiruCho](https://github.com/effishen/KamiruCho)
 
 ## Setup
 
-1. In Core 0.1.0-dev.29 or later, open **Settings → Drivers → Add** to install the signed Tapo driver. If the package is available locally, use **Discover**.
+1. In Core 0.1.0-dev.30 or later, open **Settings → Drivers → Add** to install the Tapo driver. If the package is available locally, use **Discover**.
 2. In **Assignments**, select the cameras for Tapo. In **Installed**, select **Tapo** and choose **Enable**.
 3. Select **Manage** next to the camera you want to check. **Check streams** briefly subscribes to its profiles. Inspect the actual video codec, detected PCMA audio and approximate bitrate. The daily and weekly estimates use the measured main stream rate. Scene changes, audio and container overhead affect actual storage. The check writes no video.
 
@@ -47,5 +47,15 @@ Removing the camera assignment or the driver clears certificate trust. A changed
 Core handles the local connection and credentials. The isolated worker interprets model, firmware, stream counters and approved setting values. It receives no credentials, media, camera address or unrestricted network access. The optional device settings link requires TLS 1.2 or newer and a compatible type 3 SHA-256 challenge. Legacy logins are unavailable.
 
 The `tapo.releases` permission lets an administrator request a comparison. Core constructs a public URL using a supported model and a short numeric hardware revision. It sends no camera address, account information, device identifier, installed firmware string or image to TP-Link. Identical public pages can be reused for one minute. The worker cannot open network sockets or choose the destination.
+
+## Build
+
+Use Python 3.11 or later from a clean checkout. The output file must be new.
+
+```sh
+python3 -IB package.py KamiruCho-Driver-Tapo.kcp
+```
+
+The builder reports the file SHA-256 for comparison with the release asset. Only install packages from sources you trust. A checksum detects corruption and cannot identify the publisher. See [Extension API 1](https://github.com/effishen/KamiruCho/blob/main/EXTENSIONS.md).
 
 GNU GPL version 3. See [LICENSE](LICENSE).
