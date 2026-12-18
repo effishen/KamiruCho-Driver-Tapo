@@ -23,6 +23,13 @@ class Worker:
         info = profile(request["model"], request["firmware"])
         if op == "profile":
             return dict(info, releaseModel=release_model(request["model"]))
+        if op == "wifi":
+            # The host never forwards network identifiers, keys or raw scans.
+            if (not info["supported"] or self.config.get("allowWifi") is not True
+                    or request.get("privacy") != "off"
+                    or request.get("operation") not in ("scan", "switch", "verify")):
+                raise ValueError("wifi")
+            return dict(operation=request["operation"])
         if op == "releases":
             return compare(request["model"], request["firmware"], request["revision"],
                            request["region"], request["page"])

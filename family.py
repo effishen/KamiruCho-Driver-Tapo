@@ -5,7 +5,7 @@ import re
 # Product names vary between ONVIF and packaging. No model alone enables
 # a physical action. Each setting needs a recognised response on this unit.
 def profile(model, firmware):
-    name = re.fullmatch(r"(?:TAPO\s+)?(C\d{2,3}[A-Z0-9-]{0,8})(?:\s+.*)?", model.strip().upper()[:96])
+    name = re.fullmatch(r"(?:TAPO\s+)?(C\d{2,3}[A-Z0-9-]{0,8}|TC70)(?:\s+.*)?", model.strip().upper()[:96])
     if not name:
         return {"supported": False}
     variant = name[1]
@@ -15,7 +15,7 @@ def profile(model, firmware):
         "supported": True,
         "variant": variant,
         "version": build[1] if build else None,
-        "controls": ["indicator", "night", "tracking", "privacy"],
+        "controls": ["privacy"] if variant == "TC70" else ["indicator", "night", "tracking", "privacy"],
         "quality": "check-codec" if variant.startswith("C26") else "auto",
     }
 

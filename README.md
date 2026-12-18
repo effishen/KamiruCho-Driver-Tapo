@@ -4,13 +4,13 @@ An optional family driver for [KamiruCho](https://github.com/effishen/KamiruCho)
 
 ## Setup
 
-1. In Core 0.1.0-dev.30 or later, open **Settings → Drivers → Add** to install the Tapo driver. If the package is available locally, use **Discover**.
+1. In Core 0.1.0-dev.32 or later, open **Settings → Drivers → Add** to install the Tapo driver. If the package is available locally, use **Discover**.
 2. In **Assignments**, select the cameras for Tapo. In **Installed**, select **Tapo** and choose **Enable**.
 3. Select **Manage** next to the camera you want to check. **Check streams** briefly subscribes to its profiles. Inspect the actual video codec, detected PCMA audio and approximate bitrate. The daily and weekly estimates use the measured main stream rate. Scene changes, audio and container overhead affect actual storage. The check writes no video.
 
 ## Check camera firmware
 
-In **Settings → Drivers → Tapo**, select **Check firmware** beside an assigned camera or **Check all firmware** to review the supported cameras in sequence. The same check is available under **Manage camera → Tapo driver**. The catalogue covers C210, C225, C260 and TC70. TC70 supports firmware comparisons only.
+In **Settings → Drivers → Tapo**, select **Check firmware** beside an assigned camera or **Check all firmware** to review the supported cameras in sequence. The same check is available under **Manage camera → Tapo driver**. The catalogue covers C210, C225, C260 and TC70. On TC70, the local settings check is restricted to reading privacy status for Wi-Fi management.
 
 The camera needs a working local ONVIF account. It can stay blocked from the internet. KamiruCho checks its identity, reads the running build and hardware revision, and looks up TP-Link’s public release notes over HTTPS. This works without a Tapo settings login, a cloud account, certificate approval for the local settings service or permission to edit the camera.
 
@@ -33,6 +33,19 @@ KamiruCho never flashes the camera or opens its internet access. See [TP-Link’
 TPAP, an unknown response or a local account restriction can prevent settings access. Use **Manage camera → Check local connection** for standard streaming and position feedback. These functions work independently of the driver. No cloud login is available.
 
 The driver shows only settings reported in a recognised form. Editing requires the camera to report that privacy mode is off. Turn on **Allow confirmed camera setting changes**, choose **Save settings** and read the camera again. Select a new value for the status light, infrared mode or tracking. Choose **Apply to camera** to confirm. KamiruCho saves your choice, applies it on the camera and reads it back. The device can keep a change after you disable the driver.
+
+## Switch Wi-Fi on a single camera
+
+The experimental Tapo route is available from **Manage camera → Switch Wi-Fi** when standard ONVIF Wi-Fi management is unavailable. Enable **Allow individually confirmed Wi-Fi switches** in the Tapo driver and save. This permission starts off. The separate permission for picture settings can stay off.
+
+1. Verify the camera certificate, check compatibility and read the local settings as described above. A streaming login may lack these permissions. The camera must report that privacy mode is off.
+2. Return to **Switch Wi-Fi** and select **Scan using Tapo**. Confirm a scan. Only the camera looks for networks. Choose a compatible personal network and enter its Wi-Fi passphrase locally.
+3. Select **Review change**. Confirm the camera and both network names. The selected camera may lose its live view and recording connection. Keep the previous network available and be prepared to reach the camera physically.
+4. After the switch, choose **Verify connection**. A lost reply leaves the result unknown. If the address changed, reconnect the existing camera using its new address and check its identity and preview.
+
+Support depends on the firmware. [TP-Link’s app support](https://www.tp-link.com/sg/support/faq/5247/) and local commands can differ. A camera may list nearby networks but refuse to join after initial setup. KamiruCho never resets a camera or automatically repeats a switch.
+
+Core sends the credentials directly to the pinned device using the encrypted local session. The camera protocol also uses a conventional RSA wrapper. The worker sees the operation and privacy state only. Core stores the verified network name and time in the encrypted camera record, never the passphrase. Reconnecting a camera cannot trigger a network change.
 
 ## Restoring a camera
 

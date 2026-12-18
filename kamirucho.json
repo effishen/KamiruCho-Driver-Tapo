@@ -2,7 +2,7 @@
   "id": "effishen.tapo",
   "publisher": "effishen",
   "packageType": "driver",
-  "version": "0.1.0-dev.4",
+  "version": "0.1.0-dev.5",
   "apiMin": 1,
   "apiMax": 1,
   "platforms": [
@@ -11,14 +11,15 @@
   ],
   "dependencies": [
     "Python 3.11 or later, Bubblewrap and libseccomp",
-    "KamiruCho Core 0.1.0-dev.29 or later",
+    "KamiruCho Core 0.1.0-dev.32 or later",
     "Compatible local Tapo HTTPS service for device settings"
   ],
   "capabilities": [
     "camera.status",
     "tapo.read",
     "tapo.releases",
-    "tapo.control"
+    "tapo.control",
+    "tapo.wifi"
   ],
   "resources": {
     "memoryMiB": 96,
@@ -29,6 +30,11 @@
     "allowChanges": {
       "type": "boolean",
       "label": "Allow confirmed camera setting changes",
+      "default": false
+    },
+    "allowWifi": {
+      "type": "boolean",
+      "label": "Allow individually confirmed Wi-Fi switches",
       "default": false
     }
   },

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-dev.5 · Development preview
+
+- With Core 0.1.0-dev.32, try **Manage camera → Switch Wi-Fi** on a compatible camera. The separate **Allow individually confirmed Wi-Fi switches** option starts off.
+- The local Tapo route is experimental. It requires a trusted certificate, verified local settings login, privacy off and a camera scan. Some firmware refuses network changes after setup. TC70 can check privacy for this workflow.
+- Core keeps network names, passphrases and camera credentials out of the driver. Enabling Wi-Fi leaves general camera edits unchanged.
+
 ## 0.1.0-dev.4 · Development preview
 
 - Build a reproducible .kcp file with Python alone. Core checks the SHA-256 checksum and asks you to review the source and permissions. No publisher keys are required.
